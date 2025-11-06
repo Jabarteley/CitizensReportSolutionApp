@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src * 'self' data: blob: filesystem: gap: https://bincomcitizen.free.nf; style-src * 'self' 'unsafe-inline'; script-src * 'self' 'unsafe-inline' 'unsafe-eval' data:;">
+
+<title>Bincom Citizen Reports</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Bincom Citizen Reports</h1>
+<p class="small">Report incidents quickly — Accident, Fighting, Rioting, etc.</p>
+</header>
+
+
+<section id="auth">
+<h2>Login (WordPress Application Password)</h2>
+<input id="username" placeholder="WP Username" />
+<input id="appPassword" placeholder="Application Password" />
+<button id="loginBtn">Login</button>
+<button id="logoutBtn" style="display:none">Logout</button>
+<div id="loggedInAs" class="small"></div>
+</section>
+
+
+<section id="submitSection">
+<h2>Submit Incident</h2>
+<input id="title" placeholder="Short title" />
+<textarea id="description" placeholder="Description"></textarea>
+<select id="categorySelect"></select>
+<div class="row">
+<button id="getLocBtn">Get Location</button>
+<span id="loc">Location: unknown</span>
+</div>
+<div class="row">
+<button id="takePicBtn">Take/Choose Photo</button>
+<img id="preview" src="assets/placeholder.jpg" style="display:none;max-width:200px;margin-left:10px;" />
+</div>
+<div class="row">
+<button id="submitBtn">Submit Incident</button>
+</div>
+</section>
+
+
+<section id="filters">
+<button id="allBtn">All Incidents</button>
+<button id="myBtn">My Incidents</button>
+</section>
+
+
+<section id="incidentsList"></section>
+
+
+<footer>
+<small>Replace WP_BASE in js/app.js with your WordPress site URL. Replace ONE_SIGNAL_APP_ID with your OneSignal App id if you use notifications.</small>
+</footer>
+</div>
+
+
+<script src="js/app.js"></script>
+</body>
+</html>
